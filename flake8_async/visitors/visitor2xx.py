@@ -219,10 +219,10 @@ class Visitor22X(Visitor200):
         ):
             error_code = "ASYNC221"
 
-        elif re.fullmatch("os.wait([34]|(id)|(pid))?", canonical):
+        elif re.fullmatch(r"os\.wait([34]|id|pid)?", canonical):
             error_code = "ASYNC222"
 
-        elif re.fullmatch("os.spawn[vl]p?e?", canonical):
+        elif re.fullmatch(r"os\.spawn[vl]p?e?", canonical):
             error_code = "ASYNC221"
 
             # if mode= is given and not [os.]P_WAIT: ASYNC220

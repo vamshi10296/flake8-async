@@ -37,6 +37,9 @@ async def foo():
     os.posix_spawn()  # ASYNC221_asyncio: 4, 'os.posix_spawn'
     os.posix_spawnp()  # ASYNC221_asyncio: 4, 'os.posix_spawnp'
 
+    # Local helpers with similar names do not resolve to os functions.
+    os_spawnv()
+    os_spawnl(os.P_NOWAIT)
     os.spawn()
     os.spawn
     os.spawnllll()
@@ -76,5 +79,7 @@ async def foo():
     os.waitid()  # ASYNC222_asyncio: 4, 'os.waitid'
     os.waitpid()  # ASYNC222_asyncio: 4, 'os.waitpid'
 
+    os_waitpid()
+    os_wait()
     os.waitpi()
     os.waiti()
